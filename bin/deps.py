@@ -1,7 +1,7 @@
 """Metadata of everything the popular packages require (all newest releases), so that bin/analyze.php can tell what blocks an installation. Also known security holes."""
 import json,os,subprocess,glob,time,urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/'); UA='package-readiness-check (you@example.com)'
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/'); UA='package-readiness-check/1.0'
 def get(u,data=None):
     for i in range(3):
         r=subprocess.run(['curl','-sfL','--compressed','--ssl-no-revoke','-m','60','-A',UA,u]+(['--data-binary','@-'] if data else []),input=data,capture_output=True)

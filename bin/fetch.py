@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))).replace('\\','/'); N=int(sys.argv[1])
 def get(u):
     for i in range(3):
-        r=subprocess.run(['curl','-sfL','--compressed','--ssl-no-revoke','-m','60','-A','package-readiness-check (you@example.com)',u],capture_output=True)
+        r=subprocess.run(['curl','-sfL','--compressed','--ssl-no-revoke','-m','60','-A','package-readiness-check/1.0',u],capture_output=True)
         if r.returncode==0: return r.stdout
         if r.returncode==22: return None
         time.sleep(2)
